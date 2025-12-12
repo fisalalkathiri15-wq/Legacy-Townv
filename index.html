@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Legacy Town — رول بلاي</title>
+<style>
+  :root{
+    --bg:#3b0a4a;
+    --header-grad-start:#2a0532;
+    --header-grad-end:#5a0f73;
+    --accent-1:#6a0dad;
+    --accent-2:#9b30ff;
+    --soft-white:#efefef;
+    --muted-text:#222;
+    --card-radius:12px;
+    --max-w:1100px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Segoe UI", Tahoma, system-ui, -apple-system, "Helvetica Neue", Arial;
+    background:var(--bg);
+    color:var(--soft-white);
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    background: linear-gradient(90deg,var(--header-grad-start),var(--header-grad-end));
+    padding:18px 16px;
+    text-align:center;
+    box-shadow:0 6px 18px rgba(0,0,0,0.35);
+    position:sticky; top:0; z-index:50;
+  }
+  .container{ max-width:var(--max-w); margin:18px auto; padding:0 16px; }
+  .brand{ display:flex; gap:14px; align-items:center; justify-content:center; }
+  .brand img{ width:78px; height:78px; object-fit:cover; border-radius:12px; border:3px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.02); }
+  .brand h1{ margin:0; font-size:24px; letter-spacing:1px; font-weight:700; }
+  nav.topnav{ display:flex; gap:10px; justify-content:center; margin-top:12px; flex-wrap:wrap; }
+  nav.topnav button{ background:transparent; border:2px solid rgba(255,255,255,0.06); color:var(--soft-white); padding:10px 12px; border-radius:10px; cursor:pointer; font-weight:600; transition:all .15s; }
+  nav.topnav button:hover{ transform:translateY(-3px); box-shadow:0 6px 18px rgba(0,0,0,0.25); border-color:rgba(255,255,255,0.12); }
+  main{ padding:20px 0 80px; }
+  .page{ display:none; animation:fadeIn .28s ease; }
+  .active{ display:block; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none} }
+  .card{ background:var(--soft-white); color:var(--muted-text); border-radius:var(--card-radius); padding:18px; margin-bottom:18px; box-shadow:0 8px 30px rgba(0,0,0,0.18); }
+  .home-hero{ display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .home-text{ flex:1 1 360px }
+  .home-text h2{ margin:0 0 6px 0; color:var(--soft-white); font-size:24px; }
+  .home-text p{ margin:0; color:rgba(242,242,242,0.92); font-size:16px; line-height:1.6 }
+  .cta-row{ margin-top:12px; display:flex; gap:10px; flex-wrap:wrap }
+  .btn{ background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:white; padding:10px 16px; border-radius:10px; border:none; cursor:pointer; font-weight:700; text-decoration:none; display:inline-flex; gap:8px; align-items:center; }
+  .btn.secondary{ background:transparent; border:2px solid rgba(255,255,255,0.12); color:var(--soft-white); }
+  .cols{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:14px; }
+  @media (max-width:880px){ .cols{ grid-template-columns:1fr } .brand h1{ font-size:18px } .brand img{ width:64px; height:64px } }
+  .toggle-btn{ width:100%; text-align:right; background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:white; padding:12px; border-radius:10px; border:none; cursor:pointer; font-weight:700; margin-bottom:10px; }
+  .toggle-content{ display:none; padding:14px; background:#fafafa; color:var(--muted-text); border-radius:10px; line-height:1.7; white-space:pre-line; }
+  .muted{ color:rgba(34,34,34,0.7) }
+  input,textarea,select{ width:100%; padding:10px; border-radius:10px; border:1px solid rgba(0,0,0,0.12); margin-bottom:10px; font-size:15px; }
+  .response{ display:none; padding:10px; border-radius:8px; background:linear-gradient(90deg, rgba(106,13,173,0.08), rgba(155,48,255,0.06)); color:var(--soft-white); font-weight:700; margin-top:8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="brand">
+     <img src="https://cdn.discordapp.com/attachments/1430957784689541131/1448585052316237905/Legacy_Town_1.png?ex=693d1cf5&is=693bcb75&hm=4c2aa1ff8e6bc49f982cc3cadc455ce4483ae028ea3f42eb228c59c74fe9fbd4&" alt="Legacy Town Logo">
+      <div>
+        <h1>✤ Legacy Town ✤</h1>
+        <div style="margin-top:6px; color:rgba(242,242,242,0.9)">سيرفر رول بلاي — القوانين والموارد</div>
+      </div>
+    </div>
+
+    <nav class="topnav" style="margin-top:12px;">
+      <button onclick="showPage('home')">الرئيسية</button>
+      <button onclick="showPage('rules')">القوانين</button>
+      <button onclick="showPage('jobs')">الوظائف</button>
+      <button onclick="showPage('bank')">البنوك والمناطق</button>
+      <button onclick="showPage('store')">المتجر</button>
+      <button onclick="showPage('identity')">الهوية</button>
+      <button onclick="showPage('report')">البلاغات</button>
+      <button onclick="showPage('autoReply')">الرد التلقائي</button>
+      <button onclick="showPage('instructions')">تعليمات اللعب</button>
+      <button onclick="openLink('https://discord.gg/pUtJbeNSVw')">الديسكورد</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HOME -->
+  <section id="home" class="page active">
+    <div class="card" style="background:linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)); color:var(--soft-white);">
+      <div class="home-hero">
+        <div class="home-text">
+          <h2>حياكم الله في Legacy Town</h2>
+          <p>مرحبًا بك — هنا تجد القوانين، شرح الوظائف، نظام البنوك، المتجر، وأدوات الإدارة. استكشف القوائم للتفاصيل أو انضم للديسكورد للمساعدة المباشرة.</p>
+          <div class="cta-row">
+            <a class="btn" href="https://iota-wine.vercel.app/" target="_blank" rel="noopener">اختبارات الوظائف</a>
+            <button class="btn secondary" onclick="showPage('rules')">اقرأ القوانين</button>
+            <a class="btn" href="https://discord.gg/pUtJbeNSVw" target="_blank" rel="noopener">انضم للديسكورد</a>
+          </div>
+        </div>
+        <div style="flex:0 0 220px; text-align:center;">
+          <div style="margin-top:10px; font-weight:700; color:rgba(242,242,242,0.95)">Legacy Town</div>
+        </div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="card">
+        <h3 style="color:#2c0430; margin-top:0">ماذا يميّزنا؟</h3>
+        <ul style="line-height:1.7; color:rgba(17,12,12,0.95)">
+          <li>قوانين واضحة ومفصّلة لكل الأدوار.</li>
+          <li>نظام بنوك وعصابات مضبوط مع نقاط ومهام.</li>
+          <li>دعم فني ومتجر لإدارة التفعيل والخصومات.</li>
+          <li>روابط مباشرة لاختبارات الوظائف وروم الإدارة.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 style="color:#2c0430; margin-top:0">روابط سريعة</h3>
+        <ul style="line-height:1.7">
+          <li class="muted">ديسكورد: <a style="color:var(--accent-1); font-weight:800" href="https://discord.gg/pUtJbeNSVw" target="_blank">discord.gg/pUtJbeNSVw</a></li>
+          <li class="muted">اختبارات: <a style="color:var(--accent-1); font-weight:800" href="https://iota-wine.vercel.app/" target="_blank">iota-wine.vercel.app</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section id="rules" class="page">
+    <div class="card rule-section">
+      <h2 style="margin-top:0; color:#2c0430">القوانين الأساسية</h2>
+
+      <button class="toggle-btn" onclick="toggle('r-general')">القوانين العامة</button>
+      <div id="r-general" class="toggle-content">الخوف على الحياه
+وتقديرها كذالك الخوف على حيات اخوياك المقربين
+
+Rdm Roll
+القتل بدون سبب او القتل بي هدف التخريب
+
+NWL Roll
+تقدير الحياه وحياة الاخرين
+
+القوانين العامه (General Rolls)
+ممنوع منعا باتا الطلق في المانطق الامنه
+ممنوع الاستريم سنايب
+اذا عندك شكوى تقدم لي الاداره في الدسكورد او البحث عن رقابي داخل القيم
+لازم يكون عندك شهود او فديو مصور لي الشكوه
+القياده يجب ان تكون واقعيه
+الصحه عليهم حصانه ممنوع طلق النار عليهم ولاكن يمكن خفظهم لي مصلحة العصابه مثل
+المعرفه لازم تتعرف على الاقل على ثلاثه لي تكوين صاداقه
+
+الابره المنومه
+عند اخذك للإبرة المنومه، يجب أن تتصرف كأنك دايخ، وأي سؤال يُطرح عليك يجب الإجابة عليه، وأي أمر يُعطى لك يجب تنفيذه.
+❖ [1] - ممنوع تخش سناريو لي ناس ما تعرفهم
+
+❖ [2] - ممنوع تخرب سيناريو احد
+
+❖ [3] - ممنوع تتنكر في شخصية عسكري
+
+❖ [4] - ممنوع تتنكر في شخصية مجرم
+
+❖ [5] - ممنوع تتنكر في شخصية الحاكم
+
+❖ [6] - ممنوع الخروج برا السيناريو إلا لو مان الي معاك مجننينكا...
+      </div>
+
+      <button class="toggle-btn" onclick="toggle('r-police')">قوانين الشرطة</button>
+      <div id="r-police" class="toggle-content">
+ ❖ الاحترام واجب
+احترام جميع الرتب الأعلى منك واجب، حتى لو كنت مستجدًا، وإذا جاءك جندي يجب عليك احترامه.
+
+❖ طريقة احترام الرتب الأعلى منك
+
+اسعدة
+تقال من رتبة رئيس رقباء إلى نقيب.
+
+حضرة
+تقال من رتبة رائد إلى عقيد.
+
+معاليك
+تقال للرتب العليا بشكل عام ولإظهار الاحترام الرسمي.
+
+---
+
+الميدان والقوات اليدانية (Field Forces)
+❖ تعريف القوات الميدانية
+هي قوات من مختلف القطعات مثل وزارة الداخلية، ووظيفتها نشر الأمن والأمان.
+
+❖ المداهمة
+يجب عند المداهمة أخذ إذن من القيادة أو المحكمة.
+إذا كنت تطارد مجرم ودخل مقره أو أي مكان وبدأ بإطلاق النار، لديك الحق في بدء إطلاق النار ومداهمة الموقع بدون إذن، لكن يجب تقييم الحالة من كود 1 إلى كود 10، كما أن أعلى رتبة موجودة في الحالة تستلم المسؤولية.
+إذا المجرم لم يتجاوب مع الإنذارات، لديك الحق في مداهمة المقر أو المكان.
+إذا كان المجرم معاه رهينة، يجب التفاوض للحفاظ على حياة الرهينة.
+
+❖ ملاحظات إضافية
+يجب أن يكون رجال الأمن مهذبين تجاه المواطنين وزملائهم.
+ممنوع ارتكاب أي أعمال فساد من قبل رجال الأمن.
+يجب على رجال الأمن تطبيق القانون أثناء أداء واجبهم.
+لا يجوز استخدام القوة إلا عند الضرورة القصوى أو عند الاعتداء.
+يجب الحفاظ على سرية الأمور العسكرية ذات الطبيعة السرية.
+تعتبر الخيانة أو التمرد انهيارًا خطيرًا في الانضباط والنظام داخل حكومة لوكا تاون.
+قد يتم إبطال أي أمر أو قرار عسكري في حالة الطوارئ....
+      </div>
+
+      <button class="toggle-btn" onclick="toggle('r-health')">قوانين الصحة</button>
+      <div id="r-health" class="toggle-content">
+❖ [1] - الالتزام الكامل بأدوارك كمسعف أو طبيب داخل السيناريو.
+
+❖ [2] - احترام جميع الزملاء والمرضى وعدم التقليل من أي شخص.
+
+❖ [3] - ممنوع التدخل في شؤون الآخرين خارج نطاق مهام الصحة.
+
+❖ [4] - الالتزام بالحضور في الحالات الطارئة والمداهمات الطبية.
+
+❖ [5] - الحفاظ على سرية المعلومات الطبية للمرضى واللاعبين.
+
+❖ [6] - يمنع استخدام الأدوات الطبية بطريقة غير قانونية أو للإساءة.
+
+❖ [7] - متابعة تعليمات القائد أو المسؤول المباشر دون تردد.
+
+❖ [8] - يجب تسجيل الحالات والإبلاغ عنها للجهة المختصة إذا تطلب الأمر.
+
+❖ [9] - عدم السخرية أو الاستخفاف بالمرضى أثناء العلاج أو التفاعل معهم.
+
+❖ [10] - الالتزام بأخلاقيات المهنة داخل اللعبة وتقديم الدعم الطبي لجميع اللاعبين بصدق وأمانة.
+
+❖ [11] - يجب مساعدة أي شخص يحتاج إلى علاج حتى لو كان مجرماً....
+      </div>
+
+      <button class="toggle-btn" onclick="toggle('r-gangs')">قوانين العصابات ونظام النقاط</button>
+      <div id="r-gangs" class="toggle-content">
+❖ احترام الزعيم
+احترام زعيم العصابات أو زعيم عصابتك واجب، لكن إذا عندك وجهة نظر أو ما تبغى تكمل مع الزعيم، تقدر تخرج عن قوانينهم وتترك العصابة.
+
+❖ العداوات التافهة
+يُمنع منعًا باتًا إنشاء عداوات تافهة مثل:
+شخص صدمك بالسيارة وتسوي عليه عداوة.
+خطف بدون سبب أو خطف بهدف التخريب.
+
+▬▬▬▬▬▬▬▬▬▬
+
+❖ القوانين العامة للعصابات
+ممنوع الدخول في أي سيناريو إلا إذا كانت بينكم معرفة رول بلاي.
+الولاء يكون للعصابة فقط، ولا يجوز تعدد الولاءات.
+
+▬▬▬▬▬▬▬▬▬▬
+
+❖ تنبيه مهم ...
+
+@everyone
+▬▬| نــظــام الــعــصــابــات |▬▬
+
+القسم الأول: النقــاط
+كل مهمة لها نقاط ثابتة، وهي اللي تحدد قوة العصابة وترتيبها الأسبوعي:
+
+【 الخطف 】
+• خطف مواطن — 2 نقاط
+• خطف عسكري — 3 نقاط
+• خطف رتب عليا (قاضي / قادة شرطة) — 10 نقاط
+
+【 السرقــة 】
+• البنك المركزي — 15 نقطة
+• باقي السرقات — 1 نقطة
+
+【 الاستيلاء 】
+• الاستيلاء على مقر عصابة ثانية — 8 نقاط
+• الاستيلاء على مركز شرطة فرعي — 12 نقطة
+• الاستيلاء على مركز شرطة رئيسي — 20 نقطة
+
+【 السيطرة على مناطق سوداء 】
+• السيطرة على سوق السلاح الأسود — 10 نقاط
+• السيطرة على مستودع المخدرات — 7 نقاط
+• السيطرة على مخبأ تهريب — 5 نقاط
+
+【 عمليات خاصة 】
+• تهريب معدات ممنوعه — 4 نقاط
+• توصيل شحنات خطرة — 3 نقاط
+
+▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
+
+القسم الثاني: قوة العصابة
+قوة العصابة تزيد عن طريق:
+• زيادة عدد الأعضاء
+• شراء أسلحة وتجهيزات من البلاك ماركت
+• الفوز في الهجمات والسيطرة
+• تنفيذ المهام الخاصة
+• خطف القيادات العليا
+
+كل ما ترتفع نقاطك — ترتفع مكانتك عند زعيم العصابات.
+
+▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
+
+القسم الثالث: الأماكن وحرب العصابات
+• لكل عصابة مقر رسمي ومناطق نفوذ.
+• إذا تم التعدّي على منطقتك، يحق لك طلب دعم من البلاك ماركت والمافيا.
+• حرب العصابات تتم فقط بأمر زعيم العصابات.
+• يتم تقسيم العصابات لمواجهات مباشرة (عصابة × عصابة).
+• الفائز النهائي يحصل على 20 نقطة ويترشح لعصابة الأسبوع.
+
+▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
+
+ملاحظة:
+تسجيل النقاط يتم حصرياً في روم مهام العصابات.
+النقاط هي الأساس في النظام — اهتم فيها.
+      </div>
+
+      <button class="toggle-btn" onclick="toggle('r-protocols')">برتوكولات المباحث ووزارة الدفاع</button>
+      <div id="r-protocols" class="toggle-content">
+برتوكولات السريّة، جمع الأدلة، معالجة التهديدات وتصنيفها، وإجراءات الطوارئ.
+      </div>
+
+    </div>
+  </section>
+
+  <!-- JOBS -->
+  <section id="jobs" class="page">
+    <div class="card">
+      <h2 style="margin-top:0; color:#2c0430">الوظائف</h2>
+      <p class="muted">اختَر الوظيفة واقرأ تعريفها وشروط القبول — ثم اضغط رابط الاختبار للانتقال.</p>
+
+      <button class="toggle-btn" onclick="toggle('job-police')">شرطي</button>
+      <div id="job-police" class="toggle-content">تعريف: حفظ الأمن، شروط: بلوغ السن، اجتياز الاختبار، الالتزام بالقوانين. <div style="margin-top:8px"><a class="btn" href="https://iota-wine.vercel.app/" target="_blank">بدء اختبار الشرطة</a></div></div>
+
+      <button class="toggle-btn" onclick="toggle('job-gang')">مجرم / عصابة</button>
+      <div id="job-gang" class="toggle-content">تعريف: الانخراط في المهمات، شروط: معرفة رول بلاي، الالتزام بنظام النقاط. <div style="margin-top:8px"><a class="btn" href="https://iota-wine.vercel.app/" target="_blank">بدء اختبار العصابات</a></div></div>
+
+      <button class="toggle-btn" onclick="toggle('job-med')">مسعف</button>
+      <div id="job-med" class="toggle-content">تعريف: تقديم الإسعاف، شروط: الالتزام بأخلاقيات المهنة. <div style="margin-top:8px"><a class="btn" href="https://iota-wine.vercel.app/" target="_blank">بدء اختبار المسعفين</a></div></div>
+
+      <button class="toggle-btn" onclick="toggle('job-taxi')">تكسي</button>
+      <div id="job-taxi" class="toggle-content">تعريف: نقل المواطنين، شروط بسيطة، اختبار سريع. <div style="margin-top:8px"><a class="btn" href="https://iota-wine.vercel.app/" target="_blank">بدء اختبار التكسي</a></div></div>
+
+      <button class="toggle-btn" onclick="toggle('job-ministry')">وزارة دفاع / مباحث</button>
+      <div id="job-ministry" class="toggle-content">تعريف: أدوار عسكرية وتحقيقات — شروط عالية ومسؤوليات.</div>
+
+    </div>
+  </section>
+
+  <!-- BANK -->
+  <section id="bank" class="page">
+    <div class="card">
+      <h2 style="margin-top:0; color:#2c0430">نظام البنوك والمناطق</h2>
+      <p class="muted">شرح لأماكن البنوك وكيفية التعامل مع عمليات السرقة رسمياً، مع قواعد واضحة لتجنب الخروقات.</p>
+
+      <h3>   </h3>
+      <ul class="small-list"><li>بنك لوتن التجاري – Loten Commercial Bank
+ </li><li>بنك الساحل الذهبي – Golden Coast Bank
+ </li><li>بنك لوس المركزي – Los Central Bank
+ </li></ul>
+
+      <h3 style="margin-top:12px">قواعد عامة للسرقات</h3>
+      <div class="card" style="background:#fafafa; color:var(--muted-text); padding:12px">تنسيق مسبق، تسجيل المهمة في روم المهام، نقاط مختلفة لكل هدف (تفاصيل داخل الرومات).</div>
+    </div>
+  </section>
+
+  <!-- STORE / ACTIVATION -->
+  <section id="store" class="page">
+    <div class="card">
+      <h2 style="margin-top:0; color:#2c0430">المتجر — التفعيل ونظام الدعم</h2>
+      <p class="muted">قسم التفعيل يوضح خيارات التفعيل والطرق المتاحة للدفع والاقتراض. التفعيل داخل اللعبة يتم عن طريق إدارة السيرفر والدعم الفني.</p>
+
+      <div style="margin-top:12px" class="store-grid">
+        <div class="store-item">
+          <h3 style="margin-top:0">التفعيل الفوري</h3>
+          <p class="note">التفعيل الفوري متاح لكن بمقابل مادي غير حقيقي ولاكن بي فلوس عمله الدسكورد   — للتنسيق والدفع افتح تذكرة في الدعم الفني داخل ديسكورد.</p>
+        </div>
+
+        <div class="store-item">
+          <h3>التفعيل خلال 24 ساعة</h3>
+          <p style="font-weight:800">السعر: 5000</p>
+          <p class="note">التفعيل يتم خلال أول 24 ساعة من تأكيد الدفع.</p>
+        </div>
+
+        <div class="store-item">
+          <h3>التفعيل خلال 3 أيام</h3>
+          <p style="font-weight:800">السعر: 15000</p>
+          <p class="note">خيار مضمون للتفعيل خلال 72 ساعة.</p>
+        </div>
+
+        <div class="store-item">
+          <h3>التفعيل خلال أسبوع</h3>
+          <p style="font-weight:800">السعر: 20000</p>
+          <p class="note">خيار اقتصادي للتفعيل خلال 7 أيام.</p>
+        </div>
+
+        <div class="store-item">
+          <h3>نظام القروض</h3>
+          <p class="note">
+            إذا تريد فلوس كقرض للتفعيل: افتح تذكرة دعم واطلب "قرض".  
+            اكتب رقم القرض اللي تبيه من 1 إلى 3 وفق النظام:
+          </p>
+          <ul style="margin-top:8px; line-height:1.6">
+            <li><strong>رقم 1</strong> → تفعيل 24 ساعة</li>
+            <li><strong>رقم 2</strong> → تفعيل 3 أيام</li>
+            <li><strong>رقم 3</strong> → تفعيل أسبوع</li>
+          </ul>
+          <p class="note">بعد اختيار الرقم، يكمل معك موظف الدعم إجراءات القرض.</p>
+        </div>
+
+        <div class="store-item">
+          <h3>ملاحظات مهمة</h3>
+          <ul style="line-height:1.6">
+            <li>الدفع يتم عبر قنوات الدعم الفني الرسمية فقط.</li>
+            <li>أي محاولات نصب أو طلب دفعات خارج القنوات الرسمية تعرض صاحبها للمسائلة.</li>
+            <li>جميع العمليات مسجلة وتوثق لضمان الشفافية.</li>
+
+      <div style="margin-top:12px">
+        <a class="btn" href="https://discord.gg/pUtJbeNSVw" target="_blank">افتح تذكرة الدعم</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDENTITY -->
+  <section id="identity" class="page">
+    <div class="card">
+      <h2 style="margin-top:0; color:#2c0430">إنشاء الهوية</h2>
+      <p class="muted">املأ بيانات الهوية — ترسل مباشرة لإدارة السيرفر.</p>
+      <form id="identityForm">
+        <input type="text" id="id_name" placeholder="الاسم الكامل" required>
+        <input type="text" id="id_father" placeholder="اسم الأب" required>
+        <input type="number" id="id_age" placeholder="العمر" required>
+        <button type="submit" class="btn">إرسال الهوية</button>
+      </form>
+      <div id="identityRes" class="response"></div>
+    </div>
+  </section>
+
+  <!-- REPORTS -->
+  <section id="report" class="page">
+    <div class="card">
+      <h2 style="margin-top:0; color:#2c0430">رفع البلاغات</h2>
+      <p class="muted">أرسل بلاغك ليصله طاقم الإدارة.</p>
+      <form id="reportForm">
+        <input type="text" id="rep_by" placeholder="اسم المبلّغ" required>
+        <input type="text" id="rep_target" placeholder="اسم الشخص الذي تبلغ عليه" required>
+        <select id="rep_type" required>
+          <option value="">اختر نوع البلاغ</option>
+          <option>خرق قوانين</option>
+          <option>سلوك مسيء</option>
+          <option>غش / بوت</option>
+          <option>مشكلة تقنية</option>
+          <option>أخرى</option>
+        </select>
+        <textarea id="rep_text" placeholder="وصف البلاغ بتفصيل" rows="4" required></textarea>
+        <button type="submit" class="btn">إرسال البلاغ</button>
+      </form>
+      <div id="reportRes" class="response"></div>
+    </div>
+  </section>
+
+  <!-- AUTO REPLY -->
+  <section id="autoReply" class="page">
+    <div class="card">
+      <h2 style="margin-top:0; color:#2c0430">الرد التلقائي</h2>
+      <p class="muted">اكتب سؤال بسيط وستأتيك إجابة فورية من النظام.</p>
+      <input type="text" id="qbox" placeholder="اكتب سؤالك هنا... مثال: كيف أفعل؟">
+      <button class="btn" onclick="getReply()">اسأل</button>
+      <div id="reply" class="response"></div>
+    </div>
+  </section>
+
+  <!-- INSTRUCTIONS -->
+  <section id="instructions" class="page">
+    <div class="card">
+      <h2 style="margin-top:0; color:#2c0430">تعليمات اللعب</h2>
+      <ul style="line-height:1.7">
+        <li>RP = تقمص الشخصية داخل اللعبة والالتزام بالقِصص.</li>
+        <li>احترام حياة الآخرين وتقديرها دائماً.</li>
+        <li>التقارير والشكاوي تُرفع عبر صفحة البلاغات أو دعم الديسكورد.</li>
+        <li>التعرف على لاعبين جدد يساعدك في بناء علاقات داخل اللعبة.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div style="max-width:var(--max-w); margin:auto; padding:0 16px; text-align:center">
+    <div style="margin-bottom:8px">حقوق النشر © Legacy Town — جميع الحقوق محفوظة</div>
+    <div style="font-size:13px" class="muted">روابط: <a href="https://discord.gg/pUtJbeNSVw" target="_blank" style="color:var(--accent-1)">ديسكورد</a> · <a href="https://iota-wine.vercel.app/" target="_blank" style="color:var(--accent-1)">اختبارات</a></div>
+  </div>
+</footer>
+
+<script>
+  function showPage(id){
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const el = document.getElementById(id);
+    if(el) el.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function toggle(id){
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    if(el.style.display === 'block') el.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  function openLink(url){ window.open(url,'_blank','noopener'); }
+
+  // --- WEBHOOKS ---
+  const webhookIdentity = 'https://discord.com/api/webhooks/1448592167990722682/WrlPJfcQH8UUKEV8kw8-ZlejQs9EyHaN4Oug5wCkNTfBM2t5sKXaWswqvhXzWpRzAaow';
+  const webhookReports  = 'https://discord.com/api/webhooks/1448597807895285923/bwCfNFUJ3w4OYI_pnR4ZsG1-pFxK9i7mDLGjIsdveBcQn386XUVvv4Wtja-P6Qa8PdGh';
+
+  // Identity form submit
+  document.getElementById('identityForm').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const name = document.getElementById('id_name').value.trim();
+    const father = document.getElementById('id_father').value.trim();
+    const age = document.getElementById('id_age').value.trim();
+    if(!name||!father||!age) return;
+    const payload = { content: `**إنشاء هوية جديد**\nالاسم: ${name}\nاسم الأب: ${father}\nالعمر: ${age}` };
+    try{
+      await fetch(webhookIdentity, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+      const r = document.getElementById('identityRes'); r.style.display='block'; r.textContent='تم إرسال الهوية بنجاح ✅';
+      document.getElementById('identityForm').reset();
+    }catch(err){
+      const r = document.getElementById('identityRes'); r.style.display='block'; r.textContent='حصل خطأ أثناء الإرسال ❌';
+      console.error(err);
+    }
+  });
+
+  // Report form submit
+  document.getElementById('reportForm').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const by = document.getElementById('rep_by').value.trim();
+    const target = document.getElementById('rep_target').value.trim();
+    const type = document.getElementById('rep_type').value;
+    const text = document.getElementById('rep_text').value.trim();
+    if(!by||!target||!type||!text) return;
+    const content = `**بلاغ جديد**\nالمبلغ: ${by}\nالمبلغ عليه: ${target}\nنوع البلاغ: ${type}\nالتفاصيل:\n${text}`;
+    try{
+      await fetch(webhookReports, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({content}) });
+      const r = document.getElementById('reportRes'); r.style.display='block'; r.textContent='تم إرسال البلاغ بنجاح ✅';
+      document.getElementById('reportForm').reset();
+    }catch(err){
+      const r = document.getElementById('reportRes'); r.style.display='block'; r.textContent='حصل خطأ أثناء الإرسال ❌';
+      console.error(err);
+    }
+  });
+
+  // Simple auto-reply logic
+  function getReply(){
+    const q = (document.getElementById('qbox').value || '').toLowerCase();
+    const box = document.getElementById('reply'); box.style.display='block';
+    if(!q){ box.textContent='اكتب سؤال واضح ولطفاً لا تترك الحقل فارغ.'; return; }
+    if(q.includes('كيف أفعل')||q.includes('تفعيل')) box.textContent='التفعيل يتم عبر الدعم داخل الديسكورد أو المتجر المخصص.';
+    else if(q.includes('شرطي')) box.textContent='لتصبح شرطيًا، قدِّم طلب الوظيفة واجتز الاختبار الخاص بها.';
+    else if(q.includes('عصابة')) box.textContent='لتنضم لعصابة تواصل مع قائد العصابة داخل الديسكورد أو روم المهام.';
+    else if(q.includes('بنك')) box.textContent='مواقع البنوك مذكورة في صفحة البنوك — تابع الخريطة داخل اللعبة.';
+    else if(q.includes('rp')) box.textContent='RP = تقمص الشخصية، التزم بالقواعد واحفظ جو القصة.';
+    else box.textContent='عذراً، لم أفهم السؤال — جرّب صياغة أبسط.';
+  }
+
+</script>
+</body>
+</html>
+</body>
+</html>
